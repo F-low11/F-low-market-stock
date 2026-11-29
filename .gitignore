@@ -12,4 +12,4 @@ data/
 *.log
 
 # Temporary files
-test-db.js
+test-db.jscreate-owner.js

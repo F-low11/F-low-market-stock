@@ -1,3 +1,4 @@
+
 const js = require("@eslint/js");
 const globals = require("globals");
 
@@ -19,6 +20,17 @@ module.exports = [
 
     rules: {
       "no-unused-vars": ["error", { args: "none" }],
+    },
+  },
+
+  {
+    files: ["tests/**/*.js"],
+
+    languageOptions: {
+      globals: {
+        ...globals.node,
+        ...globals.jest,
+      },
     },
   },
 ];
