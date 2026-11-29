@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Local database
+data/
+*.db
+
+# Environment variables
+.env
+
+# Logs
+*.log
+
+# Temporary files
+test-db.js

@@ -1,0 +1,15 @@
+PATCH http://localhost:3000/api/products/1
+Content-Type: application/json
+
+{
+  "sellPrice": 1500,
+  "minQuantity": 5
+}
+
+### Invalid request - should return 400
+PATCH http://localhost:3000/api/products/1
+Content-Type: application/json
+
+{
+  "sellPrice": -500
+}
