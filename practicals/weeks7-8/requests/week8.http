@@ -1,0 +1,27 @@
+@base = http://localhost:3000/api
+
+### Log in as owner
+# @name login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"phone":"670000000","password":"demo-owner"}
+
+### On a fresh database, product 1 must appear at quantity 5 and alert level 5
+GET {{base}}/products?low=true
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Credit sale of two units totals 1800
+POST {{base}}/sales
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{"items":[{"productId":1,"quantity":2}],"paymentMethod":"credit","customer":{"name":"Demo Customer","phone":"671000001"}}
+
+### Fresh database balance after that sale is 1800
+GET {{base}}/customers/671000001
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Revenue 1800 and profit 300 on a fresh database after that sale
+GET {{base}}/reports/daily
+Authorization: Bearer {{login.response.body.$.token}}

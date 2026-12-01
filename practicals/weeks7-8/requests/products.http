@@ -1,0 +1,33 @@
+@base = http://localhost:3000/api
+
+### Log in as owner
+# @name login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"phone":"670000000","password":"demo-owner"}
+
+### List products
+GET {{base}}/products
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Create a product
+POST {{base}}/products
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{"name":"Oil","unit":"litre","buyPrice":800,"sellPrice":1000,"quantity":12,"minQuantity":3}
+
+### Update the selling price (200)
+PATCH {{base}}/products/1
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{"sellPrice":950}
+
+### Reject a non-numeric selling price (400)
+PATCH {{base}}/products/1
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{"sellPrice":"abc"}
